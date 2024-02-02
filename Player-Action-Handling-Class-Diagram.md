@@ -12,7 +12,7 @@ classDiagram
    }
 
    class RequestForActionHandler {
-    + handleAction()
+    + handleAction(PlayerAction Action)
    }
 
    <<interface>> RequestForActionHandler
@@ -53,4 +53,5 @@ classDiagram
     PlayerController --|> RequestForActionHandler
     RequestForActionHandler ..> RequestForActionBus
     PlayerController ..* Player
+    RequestForActionBus --> RequestForActionHandler
 ```
