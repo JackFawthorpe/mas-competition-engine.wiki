@@ -1,24 +1,27 @@
 ```mermaid
+
 ---
 Title: Request For Action Event Handling
 ---
 classDiagram
-   class RequestForActionBus {
-    - RequestForActionBus singleton$
-    - RequestForActionHandler[] listeners$
+
+   class RequestForActionRouter {
+    - RequestForActionRouter singleton$
+    - Map~Player, RequestForActionHandler ~ routes
     + getInstance()$
-    + AddListener(RequestForActionHandler listener)
-    + RequestAction(PlayerAction action)
+    + AddHandler(RequestForActionHandler actionHandler, Player player)
+    + RequestAction(PlayerAction action, Player player): ActionResponse
    }
 
    class RequestForActionHandler {
-    + handleAction(PlayerAction Action)
+    + handleAction(PlayerAction Action): ActionResponse
    }
 
    <<interface>> RequestForActionHandler
 
    class PlayerController {
     Player player
+    + handleAction(PlayerAction Action): ActionResponse
    }
 
    class Player {
@@ -33,7 +36,6 @@ classDiagram
     class PlayerAction {
         Object[] arguments
         PlayerActionCode code
-        Player player
     }
 
     class PlayerActionCode {
@@ -44,14 +46,20 @@ classDiagram
         ...
     }
 
+    class ActionResponse {
+        +getResponse(): Object
+    }
+
+    <<interface>> ActionResponse
+
     <<enum>> PlayerActionCode
 
     %% Relationships
-    RequestForActionBus --> PlayerAction
+    RequestForActionRouter --> PlayerAction
     PlayerAction *-- PlayerActionCode
     PlayerAction --> Player
     PlayerController --|> RequestForActionHandler
-    RequestForActionHandler ..> RequestForActionBus
+    RequestForActionHandler ..> RequestForActionRouter
     PlayerController ..* Player
-    RequestForActionBus --> RequestForActionHandler
+    RequestForActionRouter --> RequestForActionHandler
 ```
