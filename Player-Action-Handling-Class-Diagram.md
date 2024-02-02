@@ -7,8 +7,8 @@ classDiagram
 
    class RequestForActionRouter {
     - RequestForActionRouter singleton$
-    - Map~Player, RequestForActionHandler ~ routes
     + getInstance()$
+    - Map Player, RequestForActionHandler routes
     + AddHandler(RequestForActionHandler actionHandler, Player player)
     + RequestAction(PlayerAction action, Player player): ActionResponse
    }
