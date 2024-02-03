@@ -1,9 +1,7 @@
-Designs:
+# Flow of Game
 
+## Action Phase of Turn
 ```mermaid
----
- Title: Play Action Sequence Diagram
----
 sequenceDiagram
 participant TM as TurnManager
 participant PC as PlayerController
