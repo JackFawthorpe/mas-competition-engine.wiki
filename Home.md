@@ -33,3 +33,49 @@ else Plays card
 end
 ```
 
+# Class Diagrams
+
+## Request For Action Routing
+classDiagram
+    class RequestForActionRouter {
+        addHandler(PlayerController controller, Player player)
+        requestAction(PlayerActionRequest request) : PlayerActionResponse
+    }
+
+    class PlayerActionRequest {
+        PlayerActionRequestCode code
+        execute()
+    }
+    
+    class PlayerController {
+        Player player
+        handleAction(PlayerActionRequest action) : PlayerActionResponse
+    }
+
+    class Player {
+
+    }
+
+    class PlayerActionRequestCode {
+
+    }
+
+    class PlayerActionResponse {
+
+    }
+
+    %% Typings
+    <<abstract>> PlayerActionRequest
+    <<enum>> PlayerActionRequestCode
+    <<markerInterface>> PlayerActionResponse
+
+    %% Relationships
+    RequestForActionRouter ..> PlayerActionRequest
+    RequestForActionRouter ..> PlayerController
+    RequestForActionRouter ..> Player
+    RequestForActionRouter ..> PlayerActionResponse
+    Player ..* PlayerController
+    PlayerActionRequest ..> PlayerActionRequestCode
+    PlayerController ..> PlayerActionRequestCode
+    PlayerController ..> PlayerActionResponse
+
