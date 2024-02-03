@@ -36,6 +36,7 @@ end
 # Class Diagrams
 
 ## Request For Action Routing
+```mermaid
 classDiagram
     class RequestForActionRouter {
         addHandler(PlayerController controller, Player player)
@@ -78,4 +79,5 @@ classDiagram
     PlayerActionRequest ..> PlayerActionRequestCode
     PlayerController ..> PlayerActionRequestCode
     PlayerController ..> PlayerActionResponse
+```
 
