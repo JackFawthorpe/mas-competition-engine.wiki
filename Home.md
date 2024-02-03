@@ -18,7 +18,7 @@ activate P
 P->>PC: Cards
 deactivate P
 alt Skips Play
-    PC->>TM: Response Sent (False)
+    PC->>TM: Response Sent (null)
 else Plays card
     PC->>C: Play Card
     activate C
@@ -28,7 +28,7 @@ else Plays card
     deactivate RFA
     C->>PC: Card Played
     deactivate C
-    PC->>TM: Response sent (True)
+    PC->>TM: Response sent (Card)
     deactivate PC
 end
 ```
