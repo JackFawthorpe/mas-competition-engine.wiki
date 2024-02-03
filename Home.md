@@ -36,6 +36,10 @@ end
 # Class Diagrams
 
 ## Request For Action Routing
+
+The diagram below represents how the game system is able to prompt Players for decisions.
+Player Controller is an abstract class that can be extended for AI, CLI and other player interfaces
+
 ```mermaid
 classDiagram
     class RequestForActionRouter {
