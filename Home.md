@@ -1,6 +1,6 @@
 # Flow of Game
 
-The following are sequence diagrams to outline the involvement of each component whilst playing an action card
+The following are sequence diagrams to outline the involvement of each component within the game
 
 ## Action Phase of Turn
 ```mermaid
