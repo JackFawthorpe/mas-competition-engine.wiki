@@ -6,10 +6,8 @@ sequenceDiagram
 participant TM as TurnManager
 participant PC as PlayerController
 participant P as Player
-box Card Resolution
 participant C as Card
 participant RFA as RequestForActionRouter
-end
 
 TM->>PC: Play Action Request Card
 activate PC
