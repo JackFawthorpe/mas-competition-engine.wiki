@@ -54,6 +54,30 @@ sequenceDiagram
     end
 ```
 
+# Attack Card flow
+```mermaid
+
+sequenceDiagram
+    participant C as Card
+    participant RFA as RequestForActionRouter
+    participant GEB as GameEventBus
+    participant R as ReactionCard
+    participant PC as PlayerController
+
+    C ->> RFA : Request with Attack Tag
+    RFA ->> GEB: Fire attack event
+    GEB ->> R: Fire Attack Event
+    R ->> GEB: Proxied Attack Request with cancel clause
+    GEB ->> RFA: Proxied Attack Request
+    alt Attack Blocked
+        RFA ->> C: Blocked Response
+    else Proceeds
+        RFA ->> PC: Modified RFA
+        PC ->> RFA: Resolution as usual
+        RFA ->> C: Resolution as usual
+    end
+```
+
 # Class Diagrams
 
 ## Request For Action Routing
