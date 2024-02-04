@@ -44,8 +44,14 @@ sequenceDiagram
     RFA ->> PC: Forward Request
     PC ->> CI: Choose Card
     CI ->> PC: Card Chosen
-    PC ->> RFA: Return Card Chosen
-    RFA ->> TM: Return Response
+    alt Skips buy
+        PC ->> RFA: Response
+        RFA ->> TM: Response
+    else Buys Card
+        PC ->> RFA: Return Card Chosen
+        RFA ->> TM: Return Response
+        TM ->> KM: Remove Card From Kingdom
+    end
 ```
 
 # Class Diagrams
