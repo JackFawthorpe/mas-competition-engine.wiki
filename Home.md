@@ -51,21 +51,6 @@ sequenceDiagram
     CI ->> PC: Card Chosen
     PC ->> RFA: Return Card Chosen
     RFA ->> TM: Return Response
-sequenceDiagram
-    participant KM as KingdomManager
-    participant TM as TurnManager
-    participant RFA as RequestForActionRouter
-    participant PC as PlayerController
-    participant CI as ControllerImplementation
-
-    TM ->> KM: Get available purchases (cost)
-    KM ->> TM: List of available purchases
-    TM ->> RFA: Request for player to buy a card
-    RFA ->> PC: Forward Request
-    PC ->> CI: Choose Card
-    CI ->> PC: Card Chosen
-    PC ->> RFA: Return Card Chosen
-    RFA ->> TM: Return Response
 ```
 
 # Class Diagrams
