@@ -6,30 +6,25 @@ The following are sequence diagrams to outline the involvement of each component
 ```mermaid
 sequenceDiagram
 participant TM as TurnManager
+participant RFA as RequestForActionRouter
 participant PC as PlayerController
 participant P as Player
+participant CI as ControllerImplementation
 participant C as Card
-participant RFA as RequestForActionRouter
 
-TM->>PC: Play Action Request Card
-activate PC
-PC->>P: Get Hand
-activate P
-P->>PC: Cards
-deactivate P
+TM->>RFA: Queue PlayActionRequest
+RFA->>PC: PlayActionRequest
+PC->>P: Get Action Cards
+P ->>PC: Action Cards
+PC->>CI: Pick Action Card
+CI->>PC: Picks Action or Card or null
 alt Skips Play
     PC->>TM: Response Sent (null)
 else Plays card
     PC->>C: Play Card
-    activate C
-    C->>RFA: Request for Player Input
-    activate RFA
-    RFA->>C: Player Input Results
-    deactivate RFA
     C->>PC: Card Played
-    deactivate C
-    PC->>TM: Response sent (Card)
-    deactivate PC
+    PC->>RFA: Response Sent (Card Played)
+    RFA->>TM: Response Sent (Card Played)
 end
 ```
 
